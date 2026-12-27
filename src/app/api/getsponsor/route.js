@@ -26,7 +26,11 @@ export async function GET(request) {
       },
       include: {
         receiver: {
-          include: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            userType: true,
             communityBusinessinfos: true, // Include community info for the receiver
           },
         },

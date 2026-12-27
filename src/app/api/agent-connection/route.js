@@ -68,7 +68,7 @@ export async function GET(request) {
         receiverId: userId, // Fetch only where the logged-in user is the receiver
       },
       include: {
-        sender: true, // Include the sender's details
+        sender: { select: { id: true, fullName: true, email: true, userType: true } }, // Include the sender's details
       },
     });
 

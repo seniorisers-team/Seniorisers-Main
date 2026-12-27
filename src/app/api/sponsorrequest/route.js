@@ -102,7 +102,7 @@ export async function GET(request) {
         receiverId: userauthId, // Only get sponsor requests where current user is the receiver
       },
       include: {
-        sponsor: true,
+        sponsor: { select: { id: true, fullName: true, email: true, userType: true } },
       },
     });
 

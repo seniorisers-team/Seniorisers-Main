@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import prisma from "../../../utils/prisma";
+import { prismaWithPassword } from "../../../utils/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function POST(request) {
     const { email, password, userType } = requestBody; // Get the userType from the request
 
     // Check if the user exists and retrieve the userType
-    const user = await prisma.userauth.findUnique({
+    const user = await prismaWithPassword.userauth.findUnique({
       where: { email },
       select: {
         id: true,

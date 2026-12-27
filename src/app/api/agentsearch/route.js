@@ -65,7 +65,7 @@ export async function GET(request) {
         images: true,
         insurance: true,
         paymentOptions: true,
-        userauth: true,
+        userauth: { select: { id: true, fullName: true, email: true, userType: true } },
       },
     });
 

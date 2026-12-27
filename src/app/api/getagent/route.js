@@ -8,7 +8,7 @@ export async function GET(request) {
     const agentBusinessinfoList = await prisma.agentBusinessinfo.findMany({
       include: {
         agentBusiness: true,
-        userauth: true,
+        userauth: { select: { id: true, fullName: true, email: true, userType: true } },
       },
     });
 

@@ -42,7 +42,7 @@ export async function GET(request) {
         specialties: true,
         pricing: true,
         propertyImages: true,
-        userauth: true, // Include the userauth relation if needed
+        userauth: { select: { id: true, fullName: true, email: true, userType: true } }, // Include the userauth relation if needed
       },
     });
 

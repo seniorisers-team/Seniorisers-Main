@@ -22,7 +22,7 @@ export async function GET(request) {
         specialties: true,
         pricing: true,
         propertyImages: true,
-        userauth: true,
+        userauth: { select: { id: true, fullName: true, email: true, userType: true } },
       },
     });
 

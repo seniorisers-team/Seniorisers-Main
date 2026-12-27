@@ -55,7 +55,7 @@ export async function GET(request) {
     // Find the logged-in user's agent business info
     const agentBusinessinfoList = await prisma.agentBusinessinfo.findMany({
       where: { userauthId }, // Only fetch data belonging to the logged-in user
-      include: { userauth: true },
+      include: { userauth: { select: { id: true, fullName: true, email: true, userType: true } } },
     });
 
     return NextResponse.json(agentBusinessinfoList);
