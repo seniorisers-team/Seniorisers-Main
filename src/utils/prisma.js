@@ -1,14 +1,27 @@
 import { PrismaClient } from "@prisma/client";
 
-let prisma;
+// Create the client on first use, not at import time. `next build` imports
+// every API route while collecting page data; constructing PrismaClient there
+// can fail on the build machine and abort the whole build.
+const globalForPrisma = globalThis;
 
-if (process.env.NODE_ENV === "production") {
-  prisma = new PrismaClient();
-} else {
-  if (!global.prisma) {
-    global.prisma = new PrismaClient();
+function getClient() {
+  if (!globalForPrisma.__prisma) {
+    globalForPrisma.__prisma = new PrismaClient();
   }
-  prisma = global.prisma;
+  return globalForPrisma.__prisma;
 }
+
+/** @type {PrismaClient} */
+const prisma = new Proxy(
+  {},
+  {
+    get(_target, prop) {
+      const client = getClient();
+      const value = client[prop];
+      return typeof value === "function" ? value.bind(client) : value;
+    },
+  }
+);
 
 export default prisma;
