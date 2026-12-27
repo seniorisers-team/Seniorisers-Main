@@ -60,5 +60,12 @@
     "firefox 67",
     "opera 51",
     "safari 12"
-  ]
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma"
+    ]
+  }
 }
