@@ -2,6 +2,8 @@ import prisma from "../../../utils/prisma";
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request) {
   try {
     // Get the token from cookies

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../utils/prisma"; // Adjust the path based on your project structure
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request) {
   try {
     const {

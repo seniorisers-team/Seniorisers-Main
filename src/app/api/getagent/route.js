@@ -1,5 +1,7 @@
 import prisma from "../../../utils/prisma";
 import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
 export async function GET(request) {
   try {
     // Fetch all AgentBusinessinfo entries along with their related Userauth data

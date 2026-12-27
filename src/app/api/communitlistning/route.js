@@ -2,6 +2,8 @@ import prisma from "../../../utils/prisma";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 
+export const dynamic = "force-dynamic";
+
 // GET API to fetch community business details based on user ID
 export async function GET(request) {
   try {

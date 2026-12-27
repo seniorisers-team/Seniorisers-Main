@@ -2,6 +2,8 @@ import prisma from "../../../utils/prisma"; // Adjust the import path if necessa
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request) {
   try {
     const reqBody = await request.json();

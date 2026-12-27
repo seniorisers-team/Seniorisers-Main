@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import prisma from "../../../utils/prisma"; // Adjust the path based on your project structure
 import jwt from "jsonwebtoken";
 
+export const dynamic = "force-dynamic";
+
 // POST API to create new agent business details
 export async function POST(request) {
   try {

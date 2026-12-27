@@ -1,6 +1,8 @@
 import prisma from "../../../utils/prisma"; // Adjust the import path based on your project structure
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request) {
   try {
     // Get userauthId from request query parameters

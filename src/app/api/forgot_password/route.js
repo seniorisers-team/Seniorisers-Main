@@ -4,6 +4,8 @@ import { sendEmail } from "../../../utils/mailer";
 
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request) {
   try {
     const reqBody = await request.json();

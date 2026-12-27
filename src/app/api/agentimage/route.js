@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../utils/prisma";
 
+export const dynamic = "force-dynamic";
+
 // POST: Create new agent images
 export async function POST(request) {
   try {

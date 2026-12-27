@@ -1,6 +1,8 @@
 import prisma from "../../../utils/prisma";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
+
+export const dynamic = "force-dynamic";
 export async function GET(request) {
   try {
     const communityBusinesses = await prisma.communityBusinessinfo.findMany({

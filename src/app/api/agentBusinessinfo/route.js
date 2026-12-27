@@ -2,6 +2,8 @@ import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
 import prisma from "../../../utils/prisma"; // Ensure correct path
 
+export const dynamic = "force-dynamic";
+
 // Utility function to verify token and get user ID
 const getUserFromToken = async (request) => {
   const token = request.cookies.get("token")?.value;
