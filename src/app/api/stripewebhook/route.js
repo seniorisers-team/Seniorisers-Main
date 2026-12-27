@@ -2,11 +2,10 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import prisma from "../../../utils/prisma";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-
 export const dynamic = "force-dynamic";
 
 export async function POST(req) {
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const rawBody = await req.text();
   const sig = req.headers.get("stripe-signature");
 

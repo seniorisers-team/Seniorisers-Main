@@ -1,20 +1,23 @@
 import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
-const gmailUser = process.env.GMAIL_USER as string;
-const gmailPassword = process.env.GMAIL_PASSWORD as string;
-if (!gmailUser || !gmailPassword) {
-  throw new Error(
-    "Required environment variables GMAIL_USER or GMAIL_PASSWORD are not set."
-  );
+function getTransporter() {
+  const gmailUser = process.env.GMAIL_USER as string;
+  const gmailPassword = process.env.GMAIL_PASSWORD as string;
+  if (!gmailUser || !gmailPassword) {
+    throw new Error(
+      "Required environment variables GMAIL_USER or GMAIL_PASSWORD are not set."
+    );
+  }
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: gmailUser,
+      pass: gmailPassword,
+    },
+  });
+  return { transporter, gmailUser };
 }
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: gmailUser,
-    pass: gmailPassword,
-  },
-});
 function loadTemplate(templateName: string, data: any): string {
   const templatePath = path.join(
     process.cwd(),
@@ -38,9 +41,7 @@ export async function sendEmail(
   templateName: string
 ) {
   const htmlContent = loadTemplate(templateName, data);
-  if (!transporter) {
-    throw new Error("Transporter is not defined.");
-  }
+  const { transporter, gmailUser } = getTransporter();
   try {
     const info = await transporter.sendMail({
       from: `"Seniorisers" <${gmailUser}>`,
@@ -77,9 +78,7 @@ export async function ContactUsEmailSend(
   // templateName: string
 ) {
   const htmlContent = messageFromClient(data);
-  if (!transporter) {
-    throw new Error("Transporter is not defined.");
-  }
+  const { transporter } = getTransporter();
   try {
     const info = await transporter.sendMail({
       from: `"manningcompany" <${fromEmail}>`,
@@ -118,9 +117,7 @@ export async function AppointmentEmailSend(
   // templateName: string
 ) {
   const htmlContent = messageFromAppointment(data);
-  if (!transporter) {
-    throw new Error("Transporter is not defined.");
-  }
+  const { transporter } = getTransporter();
   try {
     const info = await transporter.sendMail({
       from: `"manningcompany" <${fromEmail}>`,
